@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<div class="crumbs"><a href="{{ root }}index.html">Home</a> › {{ chapter.title }}</div>
+<h1>{{ chapter.title }}</h1>
+<p class="sub">{{ chapter.range }} · {{ chapter.summary }}</p>
+{% for item in chapter.entries %}
+<article class="card" id="{{ item.id }}">
+  <h3><span class="date">{{ item.date }}</span><a href="{{ root }}e/{{ item.id }}.html">{{ item.title }}</a></h3>
+  <p class="take">{{ item.takeaway }}</p>
+  {% for gap in item.gaps %}<p class="gap">&#9888; {{ gap }}</p>{% endfor %}
+  {% if item.preview %}<div class="charts wide">{{ m.blocks([item.preview], root) }}</div>{% endif %}
+  <a class="open" href="{{ root }}e/{{ item.id }}.html">Open{% if item.blocks|length > 1 %} ({{ item.blocks|length }} views){% endif %} →</a>
+</article>
+{% endfor %}
+{% if chapter.also %}
+<h2>More write-ups in this stretch</h2>
+<div class="card">{{ m.doc_rows(chapter.also, root) }}</div>
+{% endif %}
+<div class="pager">
+  <span>{% if previous %}← <a href="{{ previous.key }}.html">{{ previous.title }}</a>{% endif %}</span>
+  <span>{% if next %}<a href="{{ next.key }}.html">{{ next.title }}</a> →{% endif %}</span>
+</div>
+{% endblock %}

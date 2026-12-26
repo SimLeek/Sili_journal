@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft: first agents and the predictor · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › Minecraft: first agents and the predictor</div>
+<h1>Minecraft: first agents and the predictor</h1>
+<p class="sub">2026-11-26 to 12-05 · Objectives collapse; the column predictor is required.</p>
+
+<article class="card" id="a0">
+  <h3><span class="date">2026-11-26</span><a href="../e/a0.html">Baselines: the untouched model vs a random policy</a></h3>
+  <p class="take">Neither the untouched model nor its own actions replayed at random mined a log in 2 h; the model spent 26 min on near-static screens, the random replay none.</p>
+  
+  <div class="charts wide">
+  
+    <div><table class="mini"><tr><th>2 h, Esc free</th><th>untouched</th><th>random</th></tr><tr><td>Mined</td><td>122 (7 kinds)</td><td>141 (8 kinds)</td></tr><tr><td>Picked up</td><td>48</td><td>14</td></tr><tr><td>Deaths</td><td>2</td><td>5</td></tr><tr><td>Logs / planks / crafting tables</td><td>0 / 0 / 0</td><td>0 / 0 / 0</td></tr><tr><td>Game time</td><td>105.0 min</td><td>80.0 min</td></tr><tr><td>Minutes with novelty under 500</td><td>26</td><td>0</td></tr></table></div>
+  
+</div>
+  <a class="open" href="../e/a0.html">Open →</a>
+</article>
+
+<article class="card" id="screen-stage">
+  <h3><span class="date">2026-11-27</span><a href="../e/screen-stage.html">Screen stage: 13 training arms, each failed its own way</a></h3>
+  <p class="take">Mutual-information and tether objectives collapsed, went random or broke the action format within 2 h; tethering only the input side (Tin3_c) kept actions sane.</p>
+  
+  <div class="charts wide">
+  
+    <div><ul class="outcomes"><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-screen-A1.md"><b>A1 (dual on PR only)</b></a> <span class="tag bad">collapsed</span><span class="outcome">the policy collapsed</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1-act.md"><b>A1-act (past = state only)</b></a> <span class="tag bad">collapsed</span><span class="outcome">collapsed onto the pause menu</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1c-stopped.md"><b>A1c</b></a> <span class="tag bad">collapsed</span><span class="outcome">A1 without guards collapses as A1 did</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1pa-A1io.md"><b>A1pa and A1io</b></a> <span class="outcome">format breakage the loss could not see</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2b-stopped.md"><b>A2b</b></a> <span class="tag warn">oscillated</span><span class="outcome">the two-sided entropy band oscillated; entropy guard removed</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2c.md"><b>A2c</b></a> <span class="tag bad">collapsed</span><span class="outcome">without any entropy guard, A2 collapsed to holding LB</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2g-stopped.md"><b>A2g</b></a> <span class="tag warn">ran away</span><span class="tag good">got wood</span><span class="outcome">got wood, then the one-sided entropy guard ran away</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Eint_c.md"><b>Eint_c</b></a> <span class="tag warn">random actions</span><span class="outcome">interior energy at dose 1 alone makes the base model's actions random</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-FULL_c-stopped.md"><b>FULL_c</b></a> <span class="tag warn">random actions</span><span class="outcome">columns and norm band with no drive; output went random</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-FULLe_c-stopped.md"><b>FULLe_c</b></a> <span class="tag warn">random actions</span><span class="outcome">energy on the output neurons made actions random from the start</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin3_c.md"><b>Tin3_c</b></a> <span class="tag good">actions stayed sane</span><span class="outcome">input tether on layers 1–12 only, no drive</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin3_e.md"><b>Tin3_e</b></a> <span class="tag warn">random actions</span><span class="outcome">input/interior energy at dose 1 made actions random; the trainer's energy barely acts</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin_c-stopped.md"><b>Tin_c</b></a> <span class="tag bad">dark room</span><span class="outcome">tethering all six chunks made the policy a by-product of input prediction</span></li></ul></div>
+  
+</div>
+  <a class="open" href="../e/screen-stage.html">Open →</a>
+</article>
+
+<article class="card" id="b-line">
+  <h3><span class="date">2026-12-06</span><a href="../e/b-line.html">The predictor line: what each piece adds</a></h3>
+  <p class="take">Without the column predictor (R4) skill is worst (-0.37) and held-out skill falls below copy; only R5 (no setpoint error) let energy get worse over the run.</p>
+  
+  <div class="charts wide">
+  
+    <div class="chart" data-figure="figure-b-line-0"></div>
+    
+  
+</div>
+  <a class="open" href="../e/b-line.html">Open (2 views) →</a>
+</article>
+
+
+<h2>More write-ups in this stretch</h2>
+<div class="card">
+  <ul class="rows">
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-gamescaling-actor-smoke.md">GameScaling-0.8B plays Minecraft through robonet: first run</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-p1-loop-test.md">P-1: the loop test, every track P arm</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-reasoning-probe-observations.md">Reasoning probes of the untouched model: base behaviors</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-training-stack-checks.md">Track A training stack: checks before the screen stage</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-checkpoint-probes.md">Checkpoint probes: repertoire, fan-in, weight spectrum</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-thought-influence-base.md">Do the base model&#39;s thoughts change its actions?</a></li>
+  
+  </ul>
+</div>
+
+<div class="pager">
+  <span>← <a href="collapse.html">Energy against loops and model collapse</a></span>
+  <span><a href="health.html">Neuron health: duplicates, dead units, menus</a> →</span>
+</div>
+
+</main>
+
+<script type="application/json" id="figure-b-line-0">{"data":[{"hovertemplate":"%{x}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#257de0","#dc3c3d","#dc3c3d","#257de0","#257de0","#dc3c3d","#dc3c3d","#dc3c3d","#dc3c3d","#dc3c3d"],"line":{"width":0}},"text":["+0.054","-0.128","-0.032","+0.012","+0.015","-0.018","-0.084","-0.371","-0.222","-0.019"],"textposition":"outside","x":["B1c","B2","B3","B3v","R1","R2","R3","R4","R5","B4"],"y":[0.054,-0.128,-0.032,0.012,0.015,-0.018,-0.084,-0.371,-0.222,-0.019],"type":"bar"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"shapes":[{"line":{"color":"#666666","dash":"dot","width":1.2},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}],"annotations":[{"font":{"color":"#666666","size":11},"showarrow":false,"text":"copy (0)","x":0,"xanchor":"left","xref":"x domain","y":0,"yanchor":"bottom","yref":"y"}],"margin":{"l":64,"r":24,"t":40,"b":56},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"Prediction skill on own play (1 - error \u002f copy's; above 0 beats copy)","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":340,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":false,"bargap":0.25,"xaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"yaxis":{"title":{"font":{"color":"#666666","size":12},"text":"skill"},"tickfont":{"color":"#666666"},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true}}}</script>
+
+<script src="https://cdn.plot.ly/plotly-4.4.0.min.js" charset="utf-8"></script>
+<script src="../assets/journal.js"></script>
+</body>
+</html>

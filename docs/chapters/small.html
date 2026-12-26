@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small models: vision encoder and Craftax · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › Small models: vision encoder and Craftax</div>
+<h1>Small models: vision encoder and Craftax</h1>
+<p class="sub">2026-12-20 to 12-25 · Zero init learns; no agent arm beats uniform on achievements yet.</p>
+
+<article class="card" id="encoder">
+  <h3><span class="date">2026-12-21</span><a href="../e/encoder.html">Column encoder: next-frame prediction from zero or random init</a></h3>
+  <p class="take">Zero init learns but its tokens read out at 8-10% vs 14% for random init (chance 1%). Biasing the loss toward change raised readout to 16.5%; the simpler uniform loss was chosen.</p>
+  
+  <div class="charts wide">
+  
+    <div class="chart" data-figure="figure-encoder-0"></div>
+    
+  
+</div>
+  <a class="open" href="../e/encoder.html">Open (2 views) →</a>
+</article>
+
+<article class="card" id="merged-tokens">
+  <h3><span class="date">2026-12-22</span><a href="../e/merged-tokens.html">What the merged tokens keep (3D)</a></h3>
+  <p class="take">Merger objectives choose what is kept: VICReg and JEPA drop motion and read out best; JEPA+VICReg keeps 2-4x the motion for ~3 points less readout. Drag to rotate.</p>
+  
+  <div class="charts wide">
+  
+    <div class="chart" data-figure="figure-merged-tokens-0"></div>
+    
+  
+</div>
+  <a class="open" href="../e/merged-tokens.html">Open →</a>
+</article>
+
+<article class="card" id="craftax-first">
+  <h3><span class="date">2026-12-22</span><a href="../e/craftax-first.html">Craftax first play: random vs zero init</a></h3>
+  <p class="take">Random init collapsed to one action in 11 min; zero init never left the uniform policy (it behaves as a random agent).</p>
+  
+  <div class="charts wide">
+  
+    <div class="chart" data-figure="figure-craftax-first-0"></div>
+    
+  
+</div>
+  <a class="open" href="../e/craftax-first.html">Open (2 views) →</a>
+</article>
+
+<article class="card" id="craftax-ablations">
+  <h3><span class="date">2026-12-25</span><a href="../e/craftax-ablations.html">Craftax ablation matrix: 16 arms x 3 seeds</a></h3>
+  <p class="take">No arm of our agent beats the uniform policy on achievements per life; zero init beats LeCun on every coverage measure; removing Twitch is worst. Frozen-target novelty and C-TeC on its own GRU lead.</p>
+  
+  <div class="charts wide">
+  
+    <div class="chart" data-figure="figure-craftax-ablations-0"></div>
+    
+  
+</div>
+  <a class="open" href="../e/craftax-ablations.html">Open (2 views) →</a>
+</article>
+
+<article class="card" id="craftax-curves">
+  <h3><span class="date">2026-12-25</span><a href="../e/craftax-curves.html">Craftax learning curves</a></h3>
+  <p class="take">Map seen over training, per arm, mean over seeds (from the run logs).</p>
+  <p class="gap">&#9888; Craftax run logs (log.jsonl per run, Bee ~/results_data/craftax/abl/) are not on GitHub. Rebuild with --craftax-runs DIR to draw these curves.</p>
+  
+  <a class="open" href="../e/craftax-curves.html">Open →</a>
+</article>
+
+
+<div class="pager">
+  <span>← <a href="traps.html">Traps and actor energy</a></span>
+  <span></span>
+</div>
+
+</main>
+
+<script type="application/json" id="figure-encoder-0">{"data":[{"hovertemplate":"%{x}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#257de0","#257de0","#f47230","#f47230"],"line":{"width":0}},"text":["14.3%","14.1%","8.4%","9.9%"],"textposition":"outside","x":["random, no energy","random, energy outside Adam 1e-3","zero, energy in Adam","zero, energy outside Adam 1e-3"],"y":[14.3,14.1,8.4,9.9],"type":"bar"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"shapes":[{"line":{"color":"#666666","dash":"dot","width":1.2},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":11.5,"y1":11.5,"yref":"y"}],"annotations":[{"font":{"color":"#666666","size":11},"showarrow":false,"text":"pixels (11.5%)","x":0,"xanchor":"left","xref":"x domain","y":11.5,"yanchor":"bottom","yref":"y"}],"margin":{"l":64,"r":24,"t":40,"b":56},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"UCF-101 readout after 2 h (orange: zero init)","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":340,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":false,"bargap":0.25,"xaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"yaxis":{"title":{"font":{"color":"#666666","size":12},"text":"readout accuracy (%)"},"tickfont":{"color":"#666666"},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true}}}</script>
+
+<script type="application/json" id="figure-merged-tokens-0">{"data":[{"hovertemplate":"%{hovertext}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["pixel control (newest frame 8\u00d78\u00d73)\u003cbr\u003epixels R\u00b2 0.93\u003cbr\u003edetail R\u00b2 0.26\u003cbr\u003echange R\u00b2 0.06\u003cbr\u003ereadout 11.7%","untrained random encoder\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.29\u003cbr\u003echange R\u00b2 0.17\u003cbr\u003ereadout 10.4%","random init, skip (copy + columns), 20 min\u003cbr\u003epixels R\u00b2 0.9\u003cbr\u003edetail R\u00b2 0.31\u003cbr\u003echange R\u00b2 0.25\u003cbr\u003ereadout 11.7%","random init, target-weighted loss floor 1.0, skip, 20 min\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.3\u003cbr\u003echange R\u00b2 0.25\u003cbr\u003ereadout 12.3%","random init, uniform squared error + member, 20 min\u003cbr\u003epixels R\u00b2 0.92\u003cbr\u003edetail R\u00b2 0.29\u003cbr\u003echange R\u00b2 0.24\u003cbr\u003ereadout 12.7%","random init, target-weighted loss floor 1.0, member, 20 min\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.24\u003cbr\u003echange R\u00b2 0.18\u003cbr\u003ereadout 16.5%","blocks + predictive energy (+ task) @ 10.2k\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.2\u003cbr\u003echange R\u00b2 0.18\u003cbr\u003ereadout 15.8%","blocks + predictive energy (+ task) @ 40k\u003cbr\u003epixels R\u00b2 0.87\u003cbr\u003edetail R\u00b2 0.15\u003cbr\u003echange R\u00b2 0.09\u003cbr\u003ereadout 15.1%","merger JEPA @ 10k\u003cbr\u003epixels R\u00b2 0.87\u003cbr\u003edetail R\u00b2 0.17\u003cbr\u003echange R\u00b2 0.03\u003cbr\u003ereadout 15.5%","merger JEPA @ 40k\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.19\u003cbr\u003echange R\u00b2 0.04\u003cbr\u003ereadout 16.3%","merger VICReg @ 10k base\u003cbr\u003epixels R\u00b2 0.84\u003cbr\u003edetail R\u00b2 0.21\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 14.9%","merger VICReg @ 40k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.22\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 14.6%","merger JEPA+VICReg @ 10k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.16\u003cbr\u003echange R\u00b2 0.38\u003cbr\u003ereadout 12.9%","merger JEPA+VICReg @ 40k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.17\u003cbr\u003echange R\u00b2 0.37\u003cbr\u003ereadout 12.1%","merger VAE @ 10k base\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.22\u003cbr\u003echange R\u00b2 0.17\u003cbr\u003ereadout 14.0%","merger VAE @ 40k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.18\u003cbr\u003echange R\u00b2 0.17\u003cbr\u003ereadout 14.4%","energy only (no task loss), SGD @ 10.2k\u003cbr\u003epixels R\u00b2 0.65\u003cbr\u003edetail R\u00b2 0.09\u003cbr\u003echange R\u00b2 0.03\u003cbr\u003ereadout 11.1%","energy only (no task loss), SGD @ 40k\u003cbr\u003epixels R\u00b2 0.83\u003cbr\u003edetail R\u00b2 0.26\u003cbr\u003echange R\u00b2 0.16\u003cbr\u003ereadout 11.7%","energy only, Adam, 40k @ blocks\u003cbr\u003epixels R\u00b2 0.61\u003cbr\u003edetail R\u00b2 0.02\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 6.5%","energy only, Adam, 40k @ MLP units\u003cbr\u003epixels R\u00b2 0.52\u003cbr\u003edetail R\u00b2 0.01\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 5.5%","MLP-unit columns, copy energy target, 40k\u003cbr\u003epixels R\u00b2 0.4\u003cbr\u003edetail R\u00b2 0.01\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 2.1%"],"marker":{"color":[11.7,10.4,11.7,12.3,12.7,16.5,15.8,15.1,15.5,16.3,14.9,14.6,12.9,12.1,14.0,14.4,11.1,11.7,6.5,5.5,2.1],"colorbar":{"title":{"font":{"color":"#666666","size":12},"text":"readout %"}},"colorscale":[[0.0,"#cce3fd"],[0.16666666666666666,"#9dc8f7"],[0.3333333333333333,"#6aabf1"],[0.5,"#338ced"],[0.6666666666666666,"#2370cd"],[0.8333333333333334,"#1757ac"],[1.0,"#0e3d7e"]],"line":{"color":"#ffffff","width":1},"size":6},"mode":"markers","x":[0.93,0.89,0.9,0.89,0.92,0.88,0.89,0.87,0.87,0.88,0.84,0.88,0.88,0.88,0.89,0.88,0.65,0.83,0.61,0.52,0.4],"y":[0.26,0.29,0.31,0.3,0.29,0.24,0.2,0.15,0.17,0.19,0.21,0.22,0.16,0.17,0.22,0.18,0.09,0.26,0.02,0.01,0.01],"z":[0.06,0.17,0.25,0.25,0.24,0.18,0.18,0.09,0.03,0.04,0.0,0.0,0.38,0.37,0.17,0.17,0.03,0.16,0.0,0.0,0.0],"type":"scatter3d"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"margin":{"l":0,"r":0,"t":40,"b":0},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"Linear R\u00b2 per target (darker = higher readout)","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":520,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":false,"bargap":0.25,"xaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"yaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"scene":{"xaxis":{"title":{"text":"pixels R\u00b2","font":{"size":12,"color":"#666666"}},"gridcolor":"#e7e7e7","backgroundcolor":"#ffffff","linecolor":"#c2c2c2"},"yaxis":{"title":{"text":"detail R\u00b2","font":{"size":12,"color":"#666666"}},"gridcolor":"#e7e7e7","backgroundcolor":"#ffffff","linecolor":"#c2c2c2"},"zaxis":{"title":{"text":"change R\u00b2","font":{"size":12,"color":"#666666"}},"gridcolor":"#e7e7e7","backgroundcolor":"#ffffff","linecolor":"#c2c2c2"}}}}</script>
+
+<script type="application/json" id="figure-craftax-first-0">{"data":[{"hovertemplate":"random init: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#257de0","width":2},"marker":{"color":"#257de0","size":7},"mode":"lines+markers","name":"random init","x":[0.0,11.0,31.0,62.0,83.0,120.0],"y":[2.41,0.0,0.0,2.15,0.0,0.0],"type":"scatter"},{"hovertemplate":"zero init: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f47230","width":2},"marker":{"color":"#f47230","size":7},"mode":"lines+markers","name":"zero init","x":[0.0,11.0,31.0,62.0,83.0,120.0],"y":[2.833,2.833,2.833,2.832,2.831,2.83],"type":"scatter"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"shapes":[{"line":{"color":"#666666","dash":"dot","width":1.2},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":2.833,"y1":2.833,"yref":"y"}],"annotations":[{"font":{"color":"#666666","size":11},"showarrow":false,"text":"uniform (2.833 nats)","x":0,"xanchor":"left","xref":"x domain","y":2.833,"yanchor":"bottom","yref":"y"}],"margin":{"l":64,"r":24,"t":40,"b":56},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"Policy entropy","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":340,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":true,"bargap":0.25,"xaxis":{"title":{"font":{"color":"#666666","size":12},"text":"minute"},"tickfont":{"color":"#666666"},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"yaxis":{"title":{"font":{"color":"#666666","size":12},"text":"nats"},"tickfont":{"color":"#666666"},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true}}}</script>
+
+<script type="application/json" id="figure-craftax-ablations-0">{"data":[{"error_x":{"array":[0.2],"color":"#666666","thickness":1.2,"type":"data","width":3},"hovertemplate":"%{y}: %{x}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#a8a8a8"},"name":"control: uniform","orientation":"h","x":[13.1],"y":["uniform_policy"],"type":"bar"},{"error_x":{"array":[7.1,4.4,4.2],"color":"#666666","thickness":1.2,"type":"data","width":3},"hovertemplate":"%{y}: %{x}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#f47230"},"name":"control","orientation":"h","x":[69.6,62.0,57.3],"y":["ctec_columns","frozen_target","ctec"],"type":"bar"},{"error_x":{"array":[7.2,10.7,5.6],"color":"#666666","thickness":1.2,"type":"data","width":3},"hovertemplate":"%{y}: %{x}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#00b894"},"name":"C-TeC reward","orientation":"h","x":[27.7,23.3,11.2],"y":["ctec_drive_zero","ctec_drive_lecun","ctec_drive_no_energy"],"type":"bar"},{"error_x":{"array":[6.2,9.3,11.6,3.1,5.9,4.3,11.2,6.7,4.5],"color":"#666666","thickness":1.2,"type":"data","width":3},"hovertemplate":"%{y}: %{x}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0"},"name":"our agent","orientation":"h","x":[37.8,29.7,18.4,16.9,16.8,16.3,16.3,15.4,8.5],"y":["full_zero","no_energy_drive","no_health","full_lecun","no_progress","no_episodic","no_noop_dev","no_decoder_energy","no_twitch"],"type":"bar"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"yaxis":{"categoryorder":"array","categoryarray":["ctec_columns","frozen_target","ctec","full_zero","no_energy_drive","ctec_drive_zero","ctec_drive_lecun","no_health","full_lecun","no_progress","no_episodic","no_noop_dev","no_decoder_energy","uniform_policy","ctec_drive_no_energy","no_twitch"],"autorange":"reversed","tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"margin":{"l":64,"r":24,"t":40,"b":56},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"Map seen (mean \u00b1 sd, 3 seeds)","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":520,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":true,"bargap":0.25,"xaxis":{"title":{"font":{"color":"#666666","size":12},"text":"%"},"tickfont":{"color":"#666666"},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true}}}</script>
+
+<script src="https://cdn.plot.ly/plotly-4.4.0.min.js" charset="utf-8"></script>
+<script src="../assets/journal.js"></script>
+</body>
+</html>

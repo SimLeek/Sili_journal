@@ -1,0 +1,22 @@
+{% macro blocks(list, root) %}
+  {% for block in list %}
+    {% if block.figure %}<div class="chart" data-figure="{{ block.figure }}"></div>
+    {% else %}<div>{{ block.html|safe }}</div>{% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro sources(item) %}
+  <div class="src">
+    {% for label, link in item.sources %}<a href="{{ link }}"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h5l3 3v7H2z" fill="none" stroke="currentColor"/></svg> {{ label }}</a>{% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro doc_rows(rows, root) %}
+  <ul class="rows">
+  {% for doc in rows %}
+    <li><span class="date">{{ doc.date }}</span>
+      {% if doc.entry %}<a class="tag card-tag" href="{{ root }}e/{{ doc.entry }}.html">card</a>{% endif %}
+      <a href="{{ doc.link }}">{{ doc.title }}</a></li>
+  {% endfor %}
+  </ul>
+{% endmacro %}

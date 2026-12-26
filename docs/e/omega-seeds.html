@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven seeds: which memory trains every time · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="../chapters/memory.html">Memory past the attention window</a></div>
+<span class="date">2026-11-17</span>
+<h1>Seven seeds: which memory trains every time</h1>
+<p class="big-take">Titans + omega window trains on 7/7 seeds (56.9 ± 2.0 of 64 bindings); every other arm loses a seed.</p>
+
+<div class="charts">
+  
+    <div class="chart" data-figure="figure-omega-seeds-0"></div>
+    
+  
+</div>
+
+  <div class="src">
+    <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-17-omega-forty-k-seeds.md"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h5l3 3v7H2z" fill="none" stroke="currentColor"/></svg> write-up</a>
+  </div>
+
+
+<div class="raw">&#128274; Raw data on your machines, not on GitHub:
+  <code>runs/seeds_ai0/</code>, <code>runs/split/</code>, <code>runs/omega/</code>, <code>runs/poly/</code>, <code>runs/polyr/</code>, <code>runs/long2/</code>, <code>runs/seeds/</code>, <code>runs/omega40/</code></div>
+
+<div class="pager">
+  <span>← <a href="long-runs.html">Titans vs combined (Titans + RMT tokens), long runs</a></span>
+  <span><a href="ebptt.html">e-BPTT: credit across chunks at constant memory</a> →</span>
+</div>
+
+</main>
+
+<script type="application/json" id="figure-omega-seeds-0">{"data":[{"error_y":{"array":[1.8,1.5,2.0,2.1],"color":"#666666","thickness":1.2,"type":"data","width":4},"hovertemplate":"%{x}: %{y}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":["#a8a8a8","#a8a8a8","#257de0","#a8a8a8"],"line":{"width":0}},"text":["6\u002f7 seeds","6\u002f7 seeds","7\u002f7 seeds","6\u002f7 seeds"],"textposition":"outside","x":["titans","combined","titans + omega","combined + omega"],"y":[55.2,55.9,56.9,56.4],"type":"bar"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"yaxis":{"range":[40,64],"title":{"font":{"color":"#666666","size":12},"text":"bindings (of 64)"},"tickfont":{"color":"#666666"},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"margin":{"l":64,"r":24,"t":40,"b":56},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"Bindings recovered, steps 30-40k, seeds that trained (\u00b1 sd)","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":340,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":false,"bargap":0.25,"xaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true}}}</script>
+
+<script src="https://cdn.plot.ly/plotly-4.4.0.min.js" charset="utf-8"></script>
+<script src="../assets/journal.js"></script>
+</body>
+</html>

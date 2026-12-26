@@ -1,0 +1,29 @@
+# Repos the journal reads. Each repo is shallow-cloned into .cache/repos/ (or read from
+# --repos DIR, a folder holding your own clones). A file is looked up in each ref in order,
+# so a research branch listed after main shows its write-ups before it merges; drop the
+# branch from the list once it has merged.
+
+[repos.sili_quartz]
+about = "PyTorch models and the RL experiments: memory, energy, Minecraft, Craftax."
+url = "https://github.com/SimLeek/sili_quartz"
+refs = ["main", "research/small-models-pr2-craftax"]
+
+[repos.sili_peridot]
+about = "Dense-to-sparse recurrent conversion, proven on MQAR recall."
+url = "https://github.com/SimLeek/sili_peridot"
+refs = ["main"]
+
+[repos.sili__new]
+about = "The sparse CPU engine: DISLDO/SISLDO layers, FP4/FP8, block4 tiles, energy."
+url = "https://github.com/SimLeek/sili__new"
+refs = ["main"]
+
+[repos.EnergyWrapper]
+about = "The first energy system: wraps any network so every neuron fires."
+url = "https://github.com/SimLeek/EnergyWrapper"
+refs = ["main"]
+
+[repos.robot_network]
+about = "Remote desktop and AI bridge the agents play through."
+url = "https://github.com/SimLeek/robot_network"
+refs = ["main"]

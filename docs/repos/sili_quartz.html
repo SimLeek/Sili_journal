@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sili_quartz · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="../repos.html">Repos</a> › sili_quartz</div>
+<h1>sili_quartz</h1>
+<p class="sub">PyTorch models and the RL experiments: memory, energy, Minecraft, Craftax. · <a href="https://github.com/SimLeek/sili_quartz">on GitHub</a> · read from main, research/small-models-pr2-craftax</p>
+<h2>Cards</h2>
+
+<article class="card">
+  <h3><span class="date">2026-11-15</span><a href="../e/long-runs.html">Titans vs combined (Titans + RMT tokens), long runs</a></h3>
+  <p class="take">Both solve the task by ~2k steps; combined leads on the 32-pair probe and wobbles less.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-11-17</span><a href="../e/omega-seeds.html">Seven seeds: which memory trains every time</a></h3>
+  <p class="take">Titans + omega window trains on 7/7 seeds (56.9 ± 2.0 of 64 bindings); every other arm loses a seed.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-11-17</span><a href="../e/ebptt.html">e-BPTT: credit across chunks at constant memory</a></h3>
+  <p class="take">Per-chunk e-BPTT holds memory at 22 MiB from 28 to 1,036 tokens; full BPTT grows to 1,582 MiB. Cost: 5-10x the steps at gap 16, and 2 of 3 seeds stall at gap 64.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-11-22</span><a href="../e/loops.html">Can energy break a repetition loop?</a></h3>
+  <p class="take">At 1-1.5 nats of damage to real text, MLP or attention energy breaks short loops; noise needs 2-4 nats. Best pair: MLP .03 + attention .01 (3 of 3 loops, readable).</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-11-23</span><a href="../e/collapse.html">Model collapse over 10 self-trained generations</a></h3>
+  <p class="take">MLP + attention energy stops greedy self-training&#39;s perplexity at ~78 (greedy 2,025, noise 2,294; 4 seeds), but its own text loops more.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-11-26</span><a href="../e/a0.html">Baselines: the untouched model vs a random policy</a></h3>
+  <p class="take">Neither the untouched model nor its own actions replayed at random mined a log in 2 h; the model spent 26 min on near-static screens, the random replay none.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-11-27</span><a href="../e/screen-stage.html">Screen stage: 13 training arms, each failed its own way</a></h3>
+  <p class="take">Mutual-information and tether objectives collapsed, went random or broke the action format within 2 h; tethering only the input side (Tin3_c) kept actions sane.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-06</span><a href="../e/b-line.html">The predictor line: what each piece adds</a></h3>
+  <p class="take">Without the column predictor (R4) skill is worst (-0.37) and held-out skill falls below copy; only R5 (no setpoint error) let energy get worse over the run.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-06</span><a href="../e/menus.html">The agent prefers menus</a></h3>
+  <p class="take">Every run spends 44-72% of frames in menus, and none habituates over 2 h.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-06</span><a href="../e/duplicates.html">KL priors kill duplicate neurons (toy SAE)</a></h3>
+  <p class="take">Population or both KL priors leave 0-0.07 of planted duplicates alive (none: 0.38-0.59; per-unit alone: up to 0.26); both together recover the most features (11-16 of 16).</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-08</span><a href="../e/capacity.html">Energy at a 30x learning rate</a></h3>
+  <p class="take">At lr 0.1 the setpoint error keeps a layer working (error 0.22-0.27 vs plain 0.65); energy without it diverges. When nothing is wasted, the priors cost capacity.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-08</span><a href="../e/layer-closing.html">Which runs close their last layer</a></h3>
+  <p class="take">Setpoint-error runs (A8, A8b, A8c) leave 60-97% of the last block&#39;s neurons rarely on (base 34%); B1c keeps it open (15%).</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-15</span><a href="../e/trap-ranking.html">Which reward ranks the trap&#39;s escape actions</a></h3>
+  <p class="take">On the death screen every surprise-bearing reward ranks effective actions at the ceiling; the policy&#39;s own log-prob ranks below chance.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-16</span><a href="../e/dose.html">Energy dose is a timescale; the site setpoint is the problem</a></h3>
+  <p class="take">With one setpoint per site, 15% of MLP neurons end up forced at every dose; per-neuron setpoints keep forcing in play under 0.3%.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-18</span><a href="../e/setup-study.html">Energy setup on Minecraft: 5 arms x 3 seeds</a></h3>
+  <p class="take">Per-neuron setpoints with actor energy off (ENP1, ENP1L3) loop: up to 55% of the time in loops &gt;10 s, stretches up to 11 min. With actor energy on (ENP2, ENP3), no loop passes 1 min.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-20</span><a href="../e/actor-combos.html">Actor energy combos and effect-reward fixes</a></h3>
+  <p class="take">Floor + frustration + effect reward escapes the most traps (75%; rerun 77%). Both fixes that cut the menu-opening also cut escapes, so the plain version stays.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-21</span><a href="../e/encoder.html">Column encoder: next-frame prediction from zero or random init</a></h3>
+  <p class="take">Zero init learns but its tokens read out at 8-10% vs 14% for random init (chance 1%). Biasing the loss toward change raised readout to 16.5%; the simpler uniform loss was chosen.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-22</span><a href="../e/merged-tokens.html">What the merged tokens keep (3D)</a></h3>
+  <p class="take">Merger objectives choose what is kept: VICReg and JEPA drop motion and read out best; JEPA+VICReg keeps 2-4x the motion for ~3 points less readout. Drag to rotate.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-22</span><a href="../e/craftax-first.html">Craftax first play: random vs zero init</a></h3>
+  <p class="take">Random init collapsed to one action in 11 min; zero init never left the uniform policy (it behaves as a random agent).</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-25</span><a href="../e/craftax-ablations.html">Craftax ablation matrix: 16 arms x 3 seeds</a></h3>
+  <p class="take">No arm of our agent beats the uniform policy on achievements per life; zero init beats LeCun on every coverage measure; removing Twitch is worst. Frozen-target novelty and C-TeC on its own GRU lead.</p>
+</article>
+
+<article class="card">
+  <h3><span class="date">2026-12-25</span><a href="../e/craftax-curves.html">Craftax learning curves</a></h3>
+  <p class="take">Map seen over training, per arm, mean over seeds (from the run logs).</p>
+</article>
+
+
+<h2>Write-ups</h2>
+<div class="card">
+  <ul class="rows">
+  
+    <li><span class="date">2026-12-25</span>
+      <a class="tag card-tag" href="../e/craftax-ablations.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/research/small-models-pr2-craftax/docs/results/2026-12-25-craftax-ablations.md">Craftax-Classic ablation matrix (PR 2)</a></li>
+  
+    <li><span class="date">2026-12-22</span>
+      <a class="tag card-tag" href="../e/merged-tokens.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/research/small-models-pr2-craftax/docs/results/2026-12-22-merged-token-information.md">What the column encoder&#39;s merged tokens keep, without a task</a></li>
+  
+    <li><span class="date">2026-12-22</span>
+      <a class="tag card-tag" href="../e/craftax-first.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/research/small-models-pr2-craftax/docs/results/2026-12-22-craftax-first-play.md">Craftax-Classic first play (PR 2, run v1)</a></li>
+  
+    <li><span class="date">2026-12-21</span>
+      <a class="tag card-tag" href="../e/encoder.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/research/small-models-pr2-craftax/docs/results/2026-12-21-column-encoder.md">Column-average next-frame prediction for a small zero- or random-init image encoder</a></li>
+  
+    <li><span class="date">2026-12-20</span>
+      <a class="tag card-tag" href="../e/actor-combos.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-20-energy-actor-combos.md">Actor energy combos on Minecraft: floor, frustration, boredom, effect-vs-idle reward</a></li>
+  
+    <li><span class="date">2026-12-18</span>
+      <a class="tag card-tag" href="../e/setup-study.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-18-energy-setup-study.md">Energy setup study on Minecraft: 5 arms × 3 seeds</a></li>
+  
+    <li><span class="date">2026-12-16</span>
+      <a class="tag card-tag" href="../e/dose.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-16-energy-dose-study.md">Energy dose study: the dose is a timescale, the site setpoint is the problem</a></li>
+  
+    <li><span class="date">2026-12-15</span>
+      <a class="tag card-tag" href="../e/trap-ranking.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-15-trap-ranking.md">Trap ranking probe: which reward would rank the escape actions</a></li>
+  
+    <li><span class="date">2026-12-13</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-13-frustration-twitch.md">Twitching from frustration and from LC tonic mode: what the literature gives</a></li>
+  
+    <li><span class="date">2026-12-11</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-11-interestingness-views.md">Interestingness of the dark-room runs: being, acting, observing</a></li>
+  
+    <li><span class="date">2026-12-10</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-10-menu-flash-reward.md">Menu flashes and their reward: N1 vs AQ (and R1)</a></li>
+  
+    <li><span class="date">2026-12-08</span>
+      <a class="tag card-tag" href="../e/duplicates.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-08-setpoint-vs-kl.md">Setpoint error vs KL priors on duplicate neurons: bounds</a></li>
+  
+    <li><span class="date">2026-12-08</span>
+      <a class="tag card-tag" href="../e/capacity.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-08-setpoint-lr.md">Setpoint error vs learning rate, and cheaper ways to apply it</a></li>
+  
+    <li><span class="date">2026-12-08</span>
+      <a class="tag card-tag" href="../e/layer-closing.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-08-layer-waste-and-agency.md">Dead / duplicate neurons in GameScaling, and the agency probe</a></li>
+  
+    <li><span class="date">2026-12-08</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-08-kv-bench.md">Actor KV buffer: memory and decision time per max_len</a></li>
+  
+    <li><span class="date">2026-12-08</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-08-hexaco-traits.md">HEXACO personality probe on the first curiosity runs</a></li>
+  
+    <li><span class="date">2026-12-08</span>
+      <a class="tag card-tag" href="../e/capacity.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-08-capacity.md">Does energy / KL make a layer effectively larger? (toy capacity tests,</a></li>
+  
+    <li><span class="date">2026-12-07</span>
+      <a class="tag card-tag" href="../e/duplicates.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-07-kl-energy-arm.md">energy&#39;s KL priors inside EnergyDynamics, with and without the setpoint error</a></li>
+  
+    <li><span class="date">2026-12-07</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-07-concept-directions-W1.md">Concept directions on W1&#39;s logout dialog</a></li>
+  
+    <li><span class="date">2026-12-06</span>
+      <a class="tag card-tag" href="../e/menus.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-06-menu-share.md">Menu share per run</a></li>
+  
+    <li><span class="date">2026-12-06</span>
+      <a class="tag card-tag" href="../e/duplicates.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-12-06-kl-duplicates-sim.md">Do energy&#39;s KL priors make duplicate neurons die out? (simulation,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-thought-influence-base.md">Do the base model&#39;s thoughts change its actions?</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin_c-stopped.md">Screen stage, Tin_c: tethering all six chunks made the policy a by-product of input prediction (stopped,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin3_e.md">Screen stage, Tin3_e: input/interior energy at dose 1 made actions random; the trainer&#39;s energy barely acts</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin3_c.md">Screen stage, Tin3_c: input tether on layers 1–12 only, no drive</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-FULLe_c-stopped.md">Screen stage, FULLe_c: energy on the output neurons made actions random from the start (stopped,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-FULL_c-stopped.md">Screen stage, FULL_c: columns and norm band with no drive; output went random (stopped,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Eint_c.md">Screen stage, Eint_c: interior energy at dose 1 alone makes the base model&#39;s actions random</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2g-stopped.md">Screen stage, A2g: got wood, then the one-sided entropy guard ran away (stopped,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2c.md">Screen stage, A2c: without any entropy guard, A2 collapsed to holding LB</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2b-stopped.md">Screen stage, A2b: the two-sided entropy band oscillated; entropy guard removed (stopped,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1pa-A1io.md">Screen stage, A1pa and A1io: format breakage the loss could not see</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1c-stopped.md">Screen stage, A1c: A1 without guards collapses as A1 did (stopped,</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1-act.md">Screen stage, arm A1-act (past = state only): collapsed onto the pause menu</a></li>
+  
+    <li><span class="date">2026-11-27</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-checkpoint-probes.md">Checkpoint probes: repertoire, fan-in, weight spectrum</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-training-stack-checks.md">Track A training stack: checks before the screen stage</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      <a class="tag card-tag" href="../e/screen-stage.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-screen-A1.md">Screen stage, arm A1 (dual on PR only): the policy collapsed</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-reasoning-probe-observations.md">Reasoning probes of the untouched model: base behaviors</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-p1-loop-test.md">P-1: the loop test, every track P arm</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-gamescaling-actor-smoke.md">GameScaling-0.8B plays Minecraft through robonet: first run</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      <a class="tag card-tag" href="../e/a0.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-a0-untouched-baseline.md">A-0: untouched GameScaling, one 2 h Minecraft session</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      <a class="tag card-tag" href="../e/a0.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-a0-random-baseline.md">A-0: random policy, one 2 h Minecraft session</a></li>
+  
+    <li><span class="date">2026-11-26</span>
+      <a class="tag card-tag" href="../e/a0.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-a0-esc-noxaero-baselines.md">A-0 again: Esc unblocked, no Xaero mods</a></li>
+  
+    <li><span class="date">2026-11-23</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-23-mi-estimator-bench.md">Mutual-information estimators: speed and accuracy</a></li>
+  
+    <li><span class="date">2026-11-23</span>
+      
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-23-gamescaling-train-memory.md">GameScaling-0.8B: where training memory goes</a></li>
+  
+    <li><span class="date">2026-11-23</span>
+      <a class="tag card-tag" href="../e/collapse.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-23-collapse-site-sweep.md">Model-collapse site sweep, plus seeds 1–3 of the core arms</a></li>
+  
+    <li><span class="date">2026-11-22</span>
+      <a class="tag card-tag" href="../e/collapse.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-22-model-collapse-method.md">Model collapse / forgetting with neuron energy: method and feasibility</a></li>
+  
+    <li><span class="date">2026-11-22</span>
+      <a class="tag card-tag" href="../e/loops.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-22-energy-vs-loops.md">Why energy did not stop repetition, and why perplexity can&#39;t see it</a></li>
+  
+    <li><span class="date">2026-11-22</span>
+      <a class="tag card-tag" href="../e/collapse.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-22-collapse-pilot.md">Model-collapse pilot: energy on all layers, 10 generations</a></li>
+  
+    <li><span class="date">2026-11-17</span>
+      <a class="tag card-tag" href="../e/omega-seeds.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-17-seven-seeds-split-omega.md">Seven seeds, seed split, omega alone, small poly2:</a></li>
+  
+    <li><span class="date">2026-11-17</span>
+      <a class="tag card-tag" href="../e/omega-seeds.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-17-omega-forty-k-seeds.md">Omega at 40k steps, seeds 0–6:</a></li>
+  
+    <li><span class="date">2026-11-17</span>
+      <a class="tag card-tag" href="../e/ebptt.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-17-ebptt-credit-sweep.md">e-BPTT credit sweep on ledger row 15:</a></li>
+  
+    <li><span class="date">2026-11-16</span>
+      <a class="tag card-tag" href="../e/omega-seeds.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-16-seeds-and-poly2-at-scale.md">Seeds 0–3 and poly2 alone at scale,</a></li>
+  
+    <li><span class="date">2026-11-16</span>
+      <a class="tag card-tag" href="../e/omega-seeds.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-16-equal-steps-64-pair-probe.md">Equal-steps runs with a non-saturating probe,</a></li>
+  
+    <li><span class="date">2026-11-15</span>
+      <a class="tag card-tag" href="../e/long-runs.html">card</a>
+      <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-15-long-family-runs.md">Long family runs,</a></li>
+  
+  </ul>
+</div>
+
+
+</main>
+
+
+<script src="../assets/journal.js"></script>
+</body>
+</html>
