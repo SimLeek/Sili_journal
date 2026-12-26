@@ -1,5 +1,6 @@
 """The table reader, cell numbers, and (with the repos cloned) every journal entry building."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -35,9 +36,17 @@ def test_cell_numbers():
 
 
 @pytest.mark.skipif(not CACHE.exists(), reason="run journal/build.py once to clone the repos")
-def test_every_entry_builds(tmp_path):
-    """Builds the whole page from the cloned repos (no network: the clones are reused)."""
+def test_site_builds_with_working_links(tmp_path):
+    """Builds the whole site from the cloned repos (no network: the clones are reused)."""
     repos = Repos(ROOT / "repos.toml", CACHE)
-    errors = build.build(tmp_path / "index.html", repos)
+    errors = build.build(tmp_path, repos)
     assert not errors, "\n".join(f"{e['where']}: {e['message']}" for e in errors)
-    assert len(entries.ENTRIES) == (tmp_path / "index.html").read_text().count('class="card" id=')
+    pages = list(tmp_path.rglob("*.html"))
+    assert len(list((tmp_path / "e").glob("*.html"))) == len(entries.ENTRIES)
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        for href in re.findall(r'href="([^"#]+)', html):
+            if not href.startswith("http"):
+                assert (page.parent / href).exists(), f"{page.name} links to missing {href}"
+        figures = set(re.findall(r'<script type="application/json" id="([^"]+)"', html))
+        assert set(re.findall(r'data-figure="([^"]+)"', html)) == figures, page.name

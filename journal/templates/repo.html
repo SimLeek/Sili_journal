@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<div class="crumbs"><a href="{{ root }}index.html">Home</a> › <a href="{{ root }}repos.html">Repos</a> › {{ repo.name }}</div>
+<h1>{{ repo.name }}</h1>
+<p class="sub">{{ repo.about }} · <a href="{{ repo.url }}">on GitHub</a> · read from {{ repo.refs|join(", ") }}</p>
+<h2>Cards</h2>
+{% for item in repo.entries %}
+<article class="card">
+  <h3><span class="date">{{ item.date }}</span><a href="{{ root }}e/{{ item.id }}.html">{{ item.title }}</a></h3>
+  <p class="take">{{ item.takeaway }}</p>
+</article>
+{% endfor %}
+{% if repo.docs %}
+<h2>Write-ups</h2>
+<div class="card">{{ m.doc_rows(repo.docs, root) }}</div>
+{% endif %}
+{% endblock %}

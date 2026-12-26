@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="crumbs"><a href="{{ root }}index.html">Home</a> › Repos</div>
+<h1>Repos</h1>
+<p class="sub">Where the work lives. The journal reads these, listed in repos.toml.</p>
+<div class="tiles">
+{% for repo in repos %}
+  <a class="tile" href="repos/{{ repo.name }}.html" style="--band: #2e6f8e">
+    <h3>{{ repo.name }}</h3><p>{{ repo.about }}</p><span class="count">{{ repo.entries|length }} card{{ "s" if repo.entries|length != 1 }}</span>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

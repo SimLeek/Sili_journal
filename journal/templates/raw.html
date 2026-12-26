@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="crumbs"><a href="{{ root }}index.html">Home</a> › Raw data</div>
+<h1>Raw data not on GitHub</h1>
+<p class="sub">Folders the write-ups name on your machines. Push them to chart from the raw runs.</p>
+<div class="card"><ul class="rows">
+{% for path, dates in raw_index %}<li><code>{{ path }}</code> <span class="outcome">{{ dates|join(", ") }}</span></li>{% endfor %}
+</ul></div>
+{% endblock %}

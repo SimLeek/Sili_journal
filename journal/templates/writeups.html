@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<div class="crumbs"><a href="{{ root }}index.html">Home</a> › Write-ups</div>
+<h1>Every write-up</h1>
+<p class="sub">{{ docs|length }} result write-ups in sili_quartz, newest first. <span class="tag card-tag">card</span> has a chart page here.</p>
+<div class="card">{{ m.doc_rows(docs, root) }}</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<div class="crumbs"><a href="{{ root }}index.html">Home</a> › <a href="{{ root }}chapters/{{ chapter.key }}.html">{{ chapter.title }}</a></div>
+<span class="date">{{ item.date }}</span>
+<h1>{{ item.title }}</h1>
+<p class="big-take">{{ item.takeaway }}</p>
+{% for gap in item.gaps %}<p class="gap">&#9888; {{ gap }}</p>{% endfor %}
+<div class="charts">{{ m.blocks(item.blocks, root) }}</div>
+{{ m.sources(item) }}
+{% if item.raw %}
+<div class="raw">&#128274; Raw data on your machines, not on GitHub:
+  {% for path in item.raw %}<code>{{ path }}</code>{{ ", " if not loop.last }}{% endfor %}</div>
+{% endif %}
+<div class="pager">
+  <span>{% if previous %}← <a href="{{ previous.id }}.html">{{ previous.title }}</a>{% endif %}</span>
+  <span>{% if next %}<a href="{{ next.id }}.html">{{ next.title }}</a> →{% endif %}</span>
+</div>
+{% endblock %}

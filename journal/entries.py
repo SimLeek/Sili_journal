@@ -64,13 +64,48 @@ def q(path):
 
 
 CHAPTERS = [
-    ("groundwork", "Groundwork in the other repos", "2025-10 to 2026-11"),
-    ("memory", "Memory past the attention window", "2026-11-15 to 11-17"),
-    ("collapse", "Energy against loops and model collapse", "2026-11-22 to 11-23"),
-    ("minecraft", "Minecraft: first agents and the predictor", "2026-11-26 to 12-05"),
-    ("health", "Neuron health: duplicates, dead units, menus", "2026-12-06 to 12-13"),
-    ("traps", "Traps and actor energy", "2026-12-15 to 12-20"),
-    ("small", "Small models: vision encoder and Craftax", "2026-12-20 to 12-25"),
+    (
+        "groundwork",
+        "Groundwork in the other repos",
+        "2025-10 to 2026-11",
+        "Energy wrapper, sparse engine, robot bridge, sparse recall.",
+    ),
+    (
+        "memory",
+        "Memory past the attention window",
+        "2026-11-15 to 11-17",
+        "Titans + omega trains 7/7 seeds; e-BPTT at flat memory.",
+    ),
+    (
+        "collapse",
+        "Energy against loops and model collapse",
+        "2026-11-22 to 11-23",
+        "Energy breaks loops and stalls collapse, at a cost to real text.",
+    ),
+    (
+        "minecraft",
+        "Minecraft: first agents and the predictor",
+        "2026-11-26 to 12-05",
+        "Objectives collapse; the column predictor is required.",
+    ),
+    (
+        "health",
+        "Neuron health: duplicates, dead units, menus",
+        "2026-12-06 to 12-13",
+        "Menus attract; KL kills duplicates; setpoint error closes the last layer.",
+    ),
+    (
+        "traps",
+        "Traps and actor energy",
+        "2026-12-15 to 12-20",
+        "Per-neuron setpoints + actor energy; the effect reward escapes traps.",
+    ),
+    (
+        "small",
+        "Small models: vision encoder and Craftax",
+        "2026-12-20 to 12-25",
+        "Zero init learns; no agent arm beats uniform on achievements yet.",
+    ),
 ]
 
 # Which chapter an un-charted write-up falls in, by its date (YYYY-MM-DD prefix).

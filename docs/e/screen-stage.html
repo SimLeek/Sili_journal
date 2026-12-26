@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen stage: 13 training arms, each failed its own way · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="../chapters/minecraft.html">Minecraft: first agents and the predictor</a></div>
+<span class="date">2026-11-27</span>
+<h1>Screen stage: 13 training arms, each failed its own way</h1>
+<p class="big-take">Mutual-information and tether objectives collapsed, went random or broke the action format within 2 h; tethering only the input side (Tin3_c) kept actions sane.</p>
+
+<div class="charts">
+  
+    <div><ul class="outcomes"><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-screen-A1.md"><b>A1 (dual on PR only)</b></a> <span class="tag bad">collapsed</span><span class="outcome">the policy collapsed</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1-act.md"><b>A1-act (past = state only)</b></a> <span class="tag bad">collapsed</span><span class="outcome">collapsed onto the pause menu</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1c-stopped.md"><b>A1c</b></a> <span class="tag bad">collapsed</span><span class="outcome">A1 without guards collapses as A1 did</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A1pa-A1io.md"><b>A1pa and A1io</b></a> <span class="outcome">format breakage the loss could not see</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2b-stopped.md"><b>A2b</b></a> <span class="tag warn">oscillated</span><span class="outcome">the two-sided entropy band oscillated; entropy guard removed</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2c.md"><b>A2c</b></a> <span class="tag bad">collapsed</span><span class="outcome">without any entropy guard, A2 collapsed to holding LB</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-A2g-stopped.md"><b>A2g</b></a> <span class="tag warn">ran away</span><span class="tag good">got wood</span><span class="outcome">got wood, then the one-sided entropy guard ran away</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Eint_c.md"><b>Eint_c</b></a> <span class="tag warn">random actions</span><span class="outcome">interior energy at dose 1 alone makes the base model's actions random</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-FULL_c-stopped.md"><b>FULL_c</b></a> <span class="tag warn">random actions</span><span class="outcome">columns and norm band with no drive; output went random</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-FULLe_c-stopped.md"><b>FULLe_c</b></a> <span class="tag warn">random actions</span><span class="outcome">energy on the output neurons made actions random from the start</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin3_c.md"><b>Tin3_c</b></a> <span class="tag good">actions stayed sane</span><span class="outcome">input tether on layers 1–12 only, no drive</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin3_e.md"><b>Tin3_e</b></a> <span class="tag warn">random actions</span><span class="outcome">input/interior energy at dose 1 made actions random; the trainer's energy barely acts</span></li><li><a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-27-screen-Tin_c-stopped.md"><b>Tin_c</b></a> <span class="tag bad">dark room</span><span class="outcome">tethering all six chunks made the policy a by-product of input prediction</span></li></ul></div>
+  
+</div>
+
+  <div class="src">
+    <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/energy-controller/track-a-required-pieces.md"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h5l3 3v7H2z" fill="none" stroke="currentColor"/></svg> write-up</a>
+  </div>
+
+
+<div class="pager">
+  <span>← <a href="a0.html">Baselines: the untouched model vs a random policy</a></span>
+  <span><a href="b-line.html">The predictor line: what each piece adds</a> →</span>
+</div>
+
+</main>
+
+
+<script src="../assets/journal.js"></script>
+</body>
+</html>

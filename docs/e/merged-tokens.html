@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the merged tokens keep (3D) · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="../chapters/small.html">Small models: vision encoder and Craftax</a></div>
+<span class="date">2026-12-22</span>
+<h1>What the merged tokens keep (3D)</h1>
+<p class="big-take">Merger objectives choose what is kept: VICReg and JEPA drop motion and read out best; JEPA+VICReg keeps 2-4x the motion for ~3 points less readout. Drag to rotate.</p>
+
+<div class="charts">
+  
+    <div class="chart" data-figure="figure-merged-tokens-0"></div>
+    
+  
+</div>
+
+  <div class="src">
+    <a href="https://github.com/SimLeek/sili_quartz/blob/research/small-models-pr2-craftax/docs/results/2026-12-22-merged-token-information.md"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h5l3 3v7H2z" fill="none" stroke="currentColor"/></svg> write-up</a>
+  </div>
+
+
+<div class="raw">&#128274; Raw data on your machines, not on GitHub:
+  <code>~/results_data/column_encoder/</code>, <code>~/results_data/column_encoder/retained/retained_all.json</code></div>
+
+<div class="pager">
+  <span>← <a href="encoder.html">Column encoder: next-frame prediction from zero or random init</a></span>
+  <span><a href="craftax-first.html">Craftax first play: random vs zero init</a> →</span>
+</div>
+
+</main>
+
+<script type="application/json" id="figure-merged-tokens-0">{"data":[{"hovertemplate":"%{hovertext}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["pixel control (newest frame 8\u00d78\u00d73)\u003cbr\u003epixels R\u00b2 0.93\u003cbr\u003edetail R\u00b2 0.26\u003cbr\u003echange R\u00b2 0.06\u003cbr\u003ereadout 11.7%","untrained random encoder\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.29\u003cbr\u003echange R\u00b2 0.17\u003cbr\u003ereadout 10.4%","random init, skip (copy + columns), 20 min\u003cbr\u003epixels R\u00b2 0.9\u003cbr\u003edetail R\u00b2 0.31\u003cbr\u003echange R\u00b2 0.25\u003cbr\u003ereadout 11.7%","random init, target-weighted loss floor 1.0, skip, 20 min\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.3\u003cbr\u003echange R\u00b2 0.25\u003cbr\u003ereadout 12.3%","random init, uniform squared error + member, 20 min\u003cbr\u003epixels R\u00b2 0.92\u003cbr\u003edetail R\u00b2 0.29\u003cbr\u003echange R\u00b2 0.24\u003cbr\u003ereadout 12.7%","random init, target-weighted loss floor 1.0, member, 20 min\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.24\u003cbr\u003echange R\u00b2 0.18\u003cbr\u003ereadout 16.5%","blocks + predictive energy (+ task) @ 10.2k\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.2\u003cbr\u003echange R\u00b2 0.18\u003cbr\u003ereadout 15.8%","blocks + predictive energy (+ task) @ 40k\u003cbr\u003epixels R\u00b2 0.87\u003cbr\u003edetail R\u00b2 0.15\u003cbr\u003echange R\u00b2 0.09\u003cbr\u003ereadout 15.1%","merger JEPA @ 10k\u003cbr\u003epixels R\u00b2 0.87\u003cbr\u003edetail R\u00b2 0.17\u003cbr\u003echange R\u00b2 0.03\u003cbr\u003ereadout 15.5%","merger JEPA @ 40k\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.19\u003cbr\u003echange R\u00b2 0.04\u003cbr\u003ereadout 16.3%","merger VICReg @ 10k base\u003cbr\u003epixels R\u00b2 0.84\u003cbr\u003edetail R\u00b2 0.21\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 14.9%","merger VICReg @ 40k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.22\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 14.6%","merger JEPA+VICReg @ 10k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.16\u003cbr\u003echange R\u00b2 0.38\u003cbr\u003ereadout 12.9%","merger JEPA+VICReg @ 40k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.17\u003cbr\u003echange R\u00b2 0.37\u003cbr\u003ereadout 12.1%","merger VAE @ 10k base\u003cbr\u003epixels R\u00b2 0.89\u003cbr\u003edetail R\u00b2 0.22\u003cbr\u003echange R\u00b2 0.17\u003cbr\u003ereadout 14.0%","merger VAE @ 40k base\u003cbr\u003epixels R\u00b2 0.88\u003cbr\u003edetail R\u00b2 0.18\u003cbr\u003echange R\u00b2 0.17\u003cbr\u003ereadout 14.4%","energy only (no task loss), SGD @ 10.2k\u003cbr\u003epixels R\u00b2 0.65\u003cbr\u003edetail R\u00b2 0.09\u003cbr\u003echange R\u00b2 0.03\u003cbr\u003ereadout 11.1%","energy only (no task loss), SGD @ 40k\u003cbr\u003epixels R\u00b2 0.83\u003cbr\u003edetail R\u00b2 0.26\u003cbr\u003echange R\u00b2 0.16\u003cbr\u003ereadout 11.7%","energy only, Adam, 40k @ blocks\u003cbr\u003epixels R\u00b2 0.61\u003cbr\u003edetail R\u00b2 0.02\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 6.5%","energy only, Adam, 40k @ MLP units\u003cbr\u003epixels R\u00b2 0.52\u003cbr\u003edetail R\u00b2 0.01\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 5.5%","MLP-unit columns, copy energy target, 40k\u003cbr\u003epixels R\u00b2 0.4\u003cbr\u003edetail R\u00b2 0.01\u003cbr\u003echange R\u00b2 0.0\u003cbr\u003ereadout 2.1%"],"marker":{"color":[11.7,10.4,11.7,12.3,12.7,16.5,15.8,15.1,15.5,16.3,14.9,14.6,12.9,12.1,14.0,14.4,11.1,11.7,6.5,5.5,2.1],"colorbar":{"title":{"font":{"color":"#666666","size":12},"text":"readout %"}},"colorscale":[[0.0,"#cce3fd"],[0.16666666666666666,"#9dc8f7"],[0.3333333333333333,"#6aabf1"],[0.5,"#338ced"],[0.6666666666666666,"#2370cd"],[0.8333333333333334,"#1757ac"],[1.0,"#0e3d7e"]],"line":{"color":"#ffffff","width":1},"size":6},"mode":"markers","x":[0.93,0.89,0.9,0.89,0.92,0.88,0.89,0.87,0.87,0.88,0.84,0.88,0.88,0.88,0.89,0.88,0.65,0.83,0.61,0.52,0.4],"y":[0.26,0.29,0.31,0.3,0.29,0.24,0.2,0.15,0.17,0.19,0.21,0.22,0.16,0.17,0.22,0.18,0.09,0.26,0.02,0.01,0.01],"z":[0.06,0.17,0.25,0.25,0.24,0.18,0.18,0.09,0.03,0.04,0.0,0.0,0.38,0.37,0.17,0.17,0.03,0.16,0.0,0.0,0.0],"type":"scatter3d"}],"layout":{"template":{"data":{"scatter":[{"type":"scatter"}]}},"margin":{"l":0,"r":0,"t":40,"b":0},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#191919"},"title":{"font":{"size":14,"color":"#666666"},"text":"Linear R\u00b2 per target (darker = higher readout)","x":0,"xanchor":"left"},"legend":{"font":{"color":"#666666","size":12},"orientation":"h","y":-0.22,"x":0},"hoverlabel":{"font":{"color":"#191919"},"bgcolor":"#ffffff"},"height":520,"paper_bgcolor":"#ffffff","plot_bgcolor":"#ffffff","showlegend":false,"bargap":0.25,"xaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"yaxis":{"tickfont":{"color":"#666666"},"title":{"font":{"color":"#666666","size":12}},"gridcolor":"#e7e7e7","linecolor":"#c2c2c2","zeroline":false,"automargin":true},"scene":{"xaxis":{"title":{"text":"pixels R\u00b2","font":{"size":12,"color":"#666666"}},"gridcolor":"#e7e7e7","backgroundcolor":"#ffffff","linecolor":"#c2c2c2"},"yaxis":{"title":{"text":"detail R\u00b2","font":{"size":12,"color":"#666666"}},"gridcolor":"#e7e7e7","backgroundcolor":"#ffffff","linecolor":"#c2c2c2"},"zaxis":{"title":{"text":"change R\u00b2","font":{"size":12,"color":"#666666"}},"gridcolor":"#e7e7e7","backgroundcolor":"#ffffff","linecolor":"#c2c2c2"}}}}</script>
+
+<script src="https://cdn.plot.ly/plotly-4.4.0.min.js" charset="utf-8"></script>
+<script src="../assets/journal.js"></script>
+</body>
+</html>

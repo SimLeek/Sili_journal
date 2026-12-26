@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Energy-curiosity RL: what worked, what didn't</h1>
+<p class="sub">{{ entry_count }} experiments and milestones from {{ doc_count }} write-ups in {{ repo_count }} repos.
+  Results first; every card links to its write-up. Built {{ built }}.</p>
+<h2>Current defaults</h2>
+<ul class="decisions">
+{% for date, text, link in decisions %}
+  <li><span class="check">&#10003;</span><span class="date">{{ date }}</span><a href="{{ link }}">{{ text }}</a></li>
+{% endfor %}
+</ul>
+<h2 id="chapters">Chapters</h2>
+<div class="tiles">
+{% for chapter in chapters %}
+  <a class="tile" href="chapters/{{ chapter.key }}.html" style="--band: {{ chapter.color }}">
+    <span class="date">{{ chapter.range }}</span>
+    <h3>{{ chapter.title }}</h3>
+    <p>{{ chapter.summary }}</p>
+    <div class="dots">{% for item in chapter.entries %}<span title="{{ item.title }}"></span>{% endfor %}</div>
+    <span class="count">{{ chapter.entries|length }} card{{ "s" if chapter.entries|length != 1 }}{% if chapter.also %} · {{ chapter.also|length }} more write-ups{% endif %}</span>
+  </a>
+{% endfor %}
+</div>
+<h2>Repos</h2>
+<div class="tiles">
+{% for repo in repos %}
+  <a class="tile" href="repos/{{ repo.name }}.html" style="--band: #2e6f8e">
+    <h3>{{ repo.name }}</h3>
+    <p>{{ repo.about }}</p>
+    <span class="count">{{ repo.entries|length }} card{{ "s" if repo.entries|length != 1 }}</span>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

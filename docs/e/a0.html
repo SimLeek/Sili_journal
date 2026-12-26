@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baselines: the untouched model vs a random policy · Sili journal</title>
+<meta name="description" content="Visual research journal of the energy-curiosity RL work across the sili repos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="errors" id="errors" hidden>
+  <b>&#9888; Problems building this site</b>
+  <ul id="error-list">
+  
+  </ul>
+</div>
+<div class="topbar"><div class="inner">
+  <a class="brand" href="../index.html">Sili journal</a>
+  <a href="../index.html#chapters">Chapters</a>
+  <a href="../repos.html">Repos</a>
+  <a href="../write-ups.html">Write-ups</a>
+  <a href="../raw-data.html">Raw data</a>
+</div></div>
+<main>
+
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="../chapters/minecraft.html">Minecraft: first agents and the predictor</a></div>
+<span class="date">2026-11-26</span>
+<h1>Baselines: the untouched model vs a random policy</h1>
+<p class="big-take">Neither the untouched model nor its own actions replayed at random mined a log in 2 h; the model spent 26 min on near-static screens, the random replay none.</p>
+
+<div class="charts">
+  
+    <div><table class="mini"><tr><th>2 h, Esc free</th><th>untouched</th><th>random</th></tr><tr><td>Mined</td><td>122 (7 kinds)</td><td>141 (8 kinds)</td></tr><tr><td>Picked up</td><td>48</td><td>14</td></tr><tr><td>Deaths</td><td>2</td><td>5</td></tr><tr><td>Logs / planks / crafting tables</td><td>0 / 0 / 0</td><td>0 / 0 / 0</td></tr><tr><td>Game time</td><td>105.0 min</td><td>80.0 min</td></tr><tr><td>Minutes with novelty under 500</td><td>26</td><td>0</td></tr></table></div>
+  
+</div>
+
+  <div class="src">
+    <a href="https://github.com/SimLeek/sili_quartz/blob/main/docs/results/2026-11-26-a0-esc-noxaero-baselines.md"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 1h5l3 3v7H2z" fill="none" stroke="currentColor"/></svg> write-up</a>
+  </div>
+
+
+<div class="raw">&#128274; Raw data on your machines, not on GitHub:
+  <code>~/runs/a0_76fa621/</code>, <code>~/runs/a0_random_875e04b/</code>, <code>runs/a0_76fa621/actor.jsonl</code>, <code>~/runs/a0u_esc_noxaero/</code>, <code>~/runs/a0r_esc_noxaero/</code></div>
+
+<div class="pager">
+  <span>← <a href="collapse.html">Model collapse over 10 self-trained generations</a></span>
+  <span><a href="screen-stage.html">Screen stage: 13 training arms, each failed its own way</a> →</span>
+</div>
+
+</main>
+
+
+<script src="../assets/journal.js"></script>
+</body>
+</html>
