@@ -1,0 +1,24 @@
+# Repos the journal reads. Each repo is shallow-cloned into .cache/repos/ (or read from
+# --repos DIR, a folder holding your own clones). A file is looked up in each ref in order,
+# so a research branch listed after main shows its write-ups before it merges; drop the
+# branch from the list once it has merged.
+
+[repos.sili_quartz]
+url = "https://github.com/SimLeek/sili_quartz"
+refs = ["main", "research/small-models-pr2-craftax"]
+
+[repos.sili_peridot]
+url = "https://github.com/SimLeek/sili_peridot"
+refs = ["main"]
+
+[repos.sili__new]
+url = "https://github.com/SimLeek/sili__new"
+refs = ["main"]
+
+[repos.EnergyWrapper]
+url = "https://github.com/SimLeek/EnergyWrapper"
+refs = ["main"]
+
+[repos.robot_network]
+url = "https://github.com/SimLeek/robot_network"
+refs = ["main"]
